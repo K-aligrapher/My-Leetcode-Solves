@@ -1,13 +1,14 @@
 class Solution {
 public:
     int change(int amount, vector<int>& coins) {
-        vector<unsigned int> dp(amount+1);
-        dp[0]=1;
-        for(int coin: coins)
-        for(int i=coin;i<=amount;i++)
+        int n=coins.size();
+        vector<unsigned> d(amount+1,0);
+        d[0]=1;
+        for(int c:coins)
         {
-            dp[i]+=dp[i-coin];
+            for(int a=c;a<=amount;a++)
+            d[a]+=d[a-c];
         }
-        return dp[amount];
+        return d[amount];
     }
 };
